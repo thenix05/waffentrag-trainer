@@ -128,6 +128,14 @@ button:active{transform:scale(.97)}
 .fig .ld path{stroke:var(--muted);stroke-width:1;fill:none}
 .fig .t text,.fig text.t{font:500 12px var(--ui);fill:var(--ink)}
 .fig figcaption{font-size:13px;color:var(--muted);max-width:65ch}
+.qfigs{display:flex;flex-direction:column;gap:16px}
+.fighint{margin:0;font-size:12.5px;color:var(--muted)}
+.fig .s{vector-effect:non-scaling-stroke}
+.fig .tm{font:400 11.5px var(--ui);fill:var(--muted)}
+.fig .tb{font:700 24px var(--ui);fill:var(--ink)}
+.fig .tb2{font:600 13px var(--ui);fill:var(--ink)}
+.fig .beam{stroke:var(--hl);stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.fig .ck{stroke:var(--ok);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .glist{display:flex;flex-direction:column;gap:24px}.gsec{display:flex;flex-direction:column;gap:10px}
 .gsec h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
 .gnote{color:var(--muted);font-size:12.5px;margin:0}
@@ -153,7 +161,7 @@ button:active{transform:scale(.97)}
 <div class="wrap">
   <header>
     <h1>Prüfung <span>Waffentragen</span></h1>
-    <p>Alle 106 Fragen des fedpol-Fragenkatalogs (Stand 02.10.2019). Quiz: sofortiges Feedback pro Frage. Prüfung: alles ankreuzen, am Schluss einreichen. Die falschen Vorschläge sind ergänzt, die richtigen stammen aus dem Katalog. Unbekannte Wörter: unter jeder Frage auf einen Begriff tippen oder Modus «Begriffe» öffnen.</p>
+    <p>Alle 106 Fragen des fedpol-Fragenkatalogs (Stand 02.10.2019). Quiz: sofortiges Feedback pro Frage. Prüfung: alles ankreuzen, am Schluss einreichen. Die falschen Vorschläge sind ergänzt, die richtigen stammen aus dem Katalog. Zu fast jeder Frage gibt es ein Erklärbild. Unbekannte Wörter: auf einen Begriff tippen oder Modus «Begriffe» öffnen.</p>
   </header>
 
   <section class="bar" aria-label="Einstellungen">
@@ -335,6 +343,128 @@ function renderGlossary(){
   return `<div class="glist">${GROUP.map((name,gi)=>`<section class="gsec"><h2>${name}</h2>${G.filter(g=>g[5]===gi).map(g=>`<article class="item gitem">${gEntry(g[0],seen)}</article>`).join("")}</section>`).join("")}
   <p class="gnote">Erklärungen und Zeichnungen sind selbst erstellt, vereinfacht und nicht Teil des offiziellen Katalogs. Massgebend sind der Fragenkatalog und das Gesetz.</p></div>`;
 }
+/* ---------- Weitere Erklärgrafiken + Zuordnung zu jeder Frage ---------- */
+function T(x,y,s,a,c){return `<text class="${c||"t"}" x="${x}" y="${y}"${a?` text-anchor="${a}"`:' text-anchor="middle"'}>${s}</text>`}
+function P(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})"><rect class="s f" x="0" y="0" width="70" height="12" rx="2"/><path class="s f2" d="M2 12H66V18H30L22 20L18 44H2L4 22Z"/><path class="s" d="M30 18Q30 28 22 27"/></g>`}
+function PER(x,y,arms){return `<g><circle class="s f" cx="${x}" cy="${y}" r="8"/><path class="s" d="M${x} ${y+8}V${y+36}M${x} ${y+36}L${x-10} ${y+56}M${x} ${y+36}L${x+10} ${y+56}${arms===undefined?`M${x-14} ${y+20}L${x} ${y+16}L${x+14} ${y+20}`:arms}"/></g>`}
+function SV(h,label,body){return `<svg viewBox="0 0 380 ${h}" role="img" aria-label="${label}">${body}</svg>`}
+function ARR(x1,y,x2){return `<path class="s" d="M${x1} ${y}H${x2}M${x2-9} ${y-6}L${x2} ${y}L${x2-9} ${y+6}"/>`}
+function BUL(x,y,core){return `<path class="s f" d="M${x} ${y}H${x+70}Q${x+110} ${y+4} ${x+124} ${y+18}Q${x+110} ${y+32} ${x+70} ${y+36}H${x}Z"/><path class="${core}" d="M${x+5} ${y+7}H${x+70}Q${x+100} ${y+11} ${x+110} ${y+18}Q${x+100} ${y+25} ${x+70} ${y+29}H${x+5}Z"/>`}
+Object.assign(FIG,{
+spray:{cap:"Selbstverteidigungsspray mit dem Reizstoff CN (eine Art Tränengas).",svg:SV(205,"Spraydose mit Reizstoff CN",`
+<rect class="s f2" x="150" y="62" width="64" height="118" rx="12"/><rect class="s f" x="164" y="40" width="36" height="24" rx="4"/><rect class="s f" x="198" y="46" width="14" height="8" rx="2"/>
+<ellipse class="s d hl" cx="246" cy="46" rx="22" ry="12"/><ellipse class="s d hl" cx="290" cy="38" rx="28" ry="16"/><ellipse class="s d hl" cx="338" cy="32" rx="26" ry="19"/>
+${T(182,130,"CN","middle","tb")}${T(182,198,"Reizstoffspray")}${T(300,78,"Reizstoff-Wolke")}`)},
+gas:{cap:"Gasschusswaffe: verschiesst Gas- oder Knallpatronen. Mit einem Abschussbecher vorne am Lauf kann man pyrotechnische Gegenstände wie Leuchtkugeln abfeuern.",svg:SV(175,"Gasschusswaffe mit Abschussbecher",`
+${P(40,52,2.2)}<path class="s hl" d="M194 54L232 40V92L194 78Z"/>
+<path class="beam" d="M232 64Q290 -4 338 40"/><circle class="s hl" cx="340" cy="42" r="8"/>
+<path class="ld" d="M214 92V112"/>${T(214,126,"Abschussbecher")}${T(340,72,"Leuchtkugel")}${T(130,166,"Gasschusswaffe","start")}`)},
+uebergabe:{cap:"Übertragung einer Waffe: Der Veräusserer gibt sie ab, der Erwerber bekommt sie. Dabei geht es um Ausweis, Waffenerwerbsschein und schriftlichen Vertrag.",svg:SV(218,"Übergabe einer Waffe vom Veräusserer zum Erwerber",`
+${PER(60,40)}${PER(320,40)}${P(162,36,.8)}${ARR(96,88,284)}
+${T(60,120,"Veräusserer","middle","tb2")}${T(60,136,"(gibt ab)","middle","tm")}${T(320,120,"Erwerber","middle","tb2")}${T(320,136,"(bekommt)","middle","tm")}
+<rect class="s f" x="100" y="152" width="56" height="36" rx="4"/><circle class="s f2" cx="114" cy="170" r="7"/><path class="s" d="M126 164H148M126 172H146M126 180H140"/>
+<path class="s f" d="M226 150H258L268 160V194H226Z"/><path class="s" d="M258 150V160H268M234 168H260M234 176H260M234 184H252"/>
+${T(128,210,"Ausweis")}${T(247,210,"Erwerbsschein / Vertrag")}`)},
+bewilligung:{cap:"Welche Bewilligung wofür? Erwerben, Tragen, verbotene Waffen und Einführen sind jeweils separat geregelt.",svg:SV(190,"Übersicht der Bewilligungen",
+[[10,10,"Waffenerwerbsschein",["zum Kaufen / Erwerben"]],[195,10,"Waffentragbewilligung",["zum Tragen in der","Öffentlichkeit"]],[10,100,"Ausnahmebewilligung",["für verbotene Waffen"]],[195,100,"Einfuhrgenehmigung",["zum Einführen in","die Schweiz"]]]
+.map(([x,y,t,l])=>`<rect class="s f" x="${x}" y="${y}" width="175" height="80" rx="8"/>${T(x+14,y+28,t,"start","tb2")}${l.map((z,i)=>T(x+14,y+50+i*16,z,"start","tm")).join("")}`).join(""))},
+transport:{cap:"Transport ohne Tragbewilligung: auf direktem Weg, Waffe und Munition getrennt, keine Munition im Magazin.",svg:SV(200,"Transport einer Waffe zum Schiessstand",`
+<path class="s f2" d="M20 74L50 48L80 74V114H20Z"/><rect class="s f" x="44" y="92" width="12" height="22"/>
+<circle class="s f" cx="340" cy="86" r="26"/><circle class="s" cx="340" cy="86" r="16"/><circle class="hl" cx="340" cy="86" r="6"/>
+<rect class="s f2" x="116" y="40" width="96" height="48" rx="6"/><path class="s" d="M150 40V32H178V40"/>${P(124,48,.7)}<rect class="s f d" x="188" y="50" width="12" height="28" rx="2"/>
+<rect class="s hl" x="234" y="54" width="44" height="30" rx="3"/>
+<path class="s d" d="M86 112H310"/>
+${T(164,22,"Waffe, Magazin leer")}${T(256,102,"Munition getrennt")}${T(198,132,"auf direktem Weg")}${T(50,134,"Zuhause")}${T(340,134,"Schiessstand")}`)},
+tresor:{cap:"Sichere Aufbewahrung: Unbefugte dürfen keinen Zugriff haben. Bei umgebauten Seriefeuerwaffen wird der Verschluss getrennt und unter Verschluss aufbewahrt.",svg:SV(196,"Waffe im Tresor, Verschluss separat eingeschlossen",`
+<rect class="s f2" x="40" y="16" width="150" height="152" rx="8"/><rect class="s f" x="52" y="28" width="126" height="128" rx="4"/><circle class="s f2" cx="160" cy="136" r="10"/>
+<path class="s f2" d="M62 82L92 76V94L66 100Z"/><rect class="s f2" x="92" y="74" width="34" height="18" rx="2"/><rect class="s f" x="126" y="78" width="44" height="6" rx="1"/>
+<rect class="s f2" x="236" y="64" width="110" height="84" rx="6"/><path class="s" d="M282 96V88Q291 76 300 88V96"/><rect class="s hl" x="278" y="96" width="26" height="20" rx="3"/>
+${T(115,188,"Waffe eingeschlossen")}${T(291,170,"Verschluss getrennt")}`)},
+getarnt:{cap:"Gegenstände, die wie etwas anderes aussehen: ein Spazierstock mit verborgener Klinge oder Schusswaffe, ein Feuerzeug in Pistolenform.",svg:SV(200,"Stockdegen und Feuerzeug in Pistolenform",`
+<path class="s" style="stroke-width:5" d="M60 34Q60 14 78 14Q94 14 94 28"/><rect class="s f2" x="55" y="30" width="10" height="148" rx="3"/><path class="s hl" d="M56 178L60 198L64 178Z"/>
+<path class="ld" d="M68 110H100"/>${T(104,106,"Spazierstock mit","start")}${T(104,122,"Klinge oder Lauf","start")}
+${P(220,60,1.6)}<path class="s hl" d="M334 72Q348 60 342 46Q356 56 352 72Z"/>${T(286,156,"Feuerzeug in Pistolenform")}`)},
+zubehoer:{cap:"Waffenzubehör: Schalldämpfer, Laserzielgerät und Nachtsichtzielgerät (je mit ihren Bestandteilen) sowie Granatwerfer als Zusatz zu einer Feuerwaffe.",svg:SV(150,"Gewehr mit Schalldämpfer, Laser und Nachtsichtgerät",`
+<path class="s f2" d="M10 82L90 70V98L20 114Z"/><rect class="s f2" x="90" y="66" width="90" height="32" rx="3"/><rect class="s f" x="180" y="72" width="120" height="10" rx="2"/>
+<rect class="s hl" x="300" y="66" width="66" height="22" rx="4"/><rect class="s hl" x="108" y="40" width="72" height="18" rx="8"/><path class="s" d="M124 58V66M164 58V66"/>
+<rect class="s hl" x="200" y="84" width="34" height="14" rx="2"/><path class="beam" d="M234 91H372"/><path class="s" d="M130 98Q130 118 114 116"/>
+${T(144,30,"Nachtsichtzielgerät")}${T(318,56,"Schalldämpfer")}${T(217,124,"Laserzielgerät")}`)},
+antik:{cap:"Antik sind laut Katalog Feuerwaffen von vor 1870 und Hieb-, Stich- und andere Waffen von vor 1900.",svg:SV(140,"Zeitstrahl antike Waffen",`
+<path class="s d" d="M110 48V112M190 48V112"/>
+<rect class="s hl" x="30" y="28" width="80" height="14" rx="3"/>${T(30,22,"Feuerwaffen","start","tb2")}
+<path class="s" d="M20 66H360M352 60L362 66L352 72"/>${T(110,84,"1870")}${T(190,84,"1900")}${T(30,84,"früher","start","tm")}${T(350,84,"heute","end","tm")}
+<rect class="s f2" x="30" y="94" width="160" height="14" rx="3"/>${T(30,128,"Hieb-, Stich- und andere Waffen","start","tb2")}`)},
+grenze:{cap:"EFWP (Europäischer Feuerwaffenpass): Ausweis für Reisen mit den eigenen Waffen in Europa, z. B. an Schiesssportanlässe.",svg:SV(176,"Grenzübertritt mit Waffe und EFWP",`
+<path class="s d" d="M190 10V170"/>${T(95,24,"Ausland","middle","tb2")}${T(285,24,"Schweiz","middle","tb2")}
+${ARR(60,70,170)}${T(112,60,"Wiedereinreise")}${PER(300,46)}<rect class="s f2" x="312" y="82" width="42" height="26" rx="4"/><path class="s" d="M326 82V76H340V82"/>
+<rect class="s hl" x="210" y="102" width="46" height="60" rx="3"/>${T(233,138,"EFWP","middle","tb2")}`)},
+notwehr:{cap:"Notwehr: Wer rechtswidrig angegriffen wird, darf sich oder andere wehren, solange der Angriff dauert, und nur so stark wie nötig.",svg:SV(214,"Notwehr: Angreifer und Angegriffener mit drei Bedingungen",`
+${PER(80,30,"M66 50L80 46M80 46L98 24")}<path class="s" style="stroke-width:3" d="M98 24L112 8"/>${PER(300,30,"M300 46L282 42M300 46L284 54")}
+${ARR(118,64,268)}${T(192,56,"Angriff")}${T(80,106,"Angreifer","middle","tb2")}${T(300,106,"Angegriffener","middle","tb2")}
+${[["Angriff ist rechtswidrig",138],["Angriff findet gerade statt",164],["Abwehr ist angemessen",190]].map(([t,y])=>`<path class="ck" d="M46 ${y-6}L51 ${y-1}L60 ${y-12}"/>${T(70,y,t,"start")}`).join("")}`)},
+waage:{cap:"Verhältnismässigkeit: Leben und Gesundheit wiegen schwerer als Geld oder Sachen. Für Geld oder Sachen darf man niemanden schwer verletzen oder töten.",svg:SV(186,"Waage: Leben schwerer als Sachen",`
+<path class="s" d="M190 56V170M150 170H230M70 72L310 40"/><circle class="s f" cx="190" cy="56" r="5"/>
+<path class="s" d="M70 72L50 112M70 72L90 112M310 40L290 80M310 40L330 80"/>
+<path class="s hl" d="M44 112H96Q90 126 70 126Q50 126 44 112Z"/><path class="s f2" d="M284 80H336Q330 94 310 94Q290 94 284 80Z"/>
+${T(70,148,"Leben &","middle","tb2")}${T(70,164,"Gesundheit","middle","tb2")}${T(310,116,"Geld &","middle","tb2")}${T(310,132,"Sachen","middle","tb2")}`)},
+notstand:{cap:"Notstand: Man darf eine fremde Sache beschädigen oder benutzen (Tür, Velo, Tier), um sich oder andere aus einer unmittelbaren Gefahr zu retten, wenn das Gerettete mehr wert ist.",svg:SV(170,"Notstand in drei Schritten",`
+<rect class="s f" x="8" y="20" width="104" height="110" rx="8"/><rect class="s f" x="138" y="20" width="104" height="110" rx="8"/><rect class="s f" x="268" y="20" width="104" height="110" rx="8"/>
+<path class="s hl" d="M60 36Q74 54 68 66Q76 62 74 54Q86 70 76 84H44Q34 70 46 56Q48 64 54 66Q46 50 60 36Z"/>
+<rect class="s f2" x="172" y="34" width="36" height="52"/><circle class="s" cx="200" cy="62" r="2"/><path class="s" d="M190 34L184 50L194 60L186 86"/>
+<path class="s hl" d="M320 84Q294 64 298 50Q304 36 320 48Q336 36 342 50Q346 64 320 84Z"/>
+${ARR(114,70,134)}${ARR(244,70,264)}
+${T(60,106,"Gefahr","middle","tb2")}${T(60,122,"Feuer, Tier","middle","tm")}${T(190,106,"fremde Sache","middle","tb2")}${T(190,122,"wird geopfert","middle","tm")}${T(320,106,"Leben","middle","tb2")}${T(320,122,"wird gerettet","middle","tm")}
+${T(190,156,"erlaubt, wenn das Gerettete mehr wert ist")}`)},
+warnschuss:{cap:"Ein Warnschuss in die Luft fliegt weit und fällt irgendwo wieder herunter. Er kann Unbeteiligte treffen.",svg:SV(200,"Flugbahn eines Warnschusses",`
+<path class="s" d="M10 170H370"/>${PER(40,114,"M26 134L40 130M40 130L56 112")}
+<path class="beam" d="M58 110Q190 -40 330 160"/>${PER(318,114)}${PER(352,114)}
+${T(190,24,"Das Geschoss fliegt weiter")}${T(335,192,"Unbeteiligte")}${T(40,192,"Warnschuss")}`)},
+schuld:{cap:"Vorsatz: mit Wissen und Willen. Fahrlässig: aus Unvorsichtigkeit, ohne Absicht. Anstifter: bringt jemand anderen vorsätzlich zur Tat.",svg:SV(160,"Vorsatz, Fahrlässigkeit, Anstiftung",`
+<rect class="s f" x="8" y="8" width="112" height="144" rx="8"/><rect class="s f" x="134" y="8" width="112" height="144" rx="8"/><rect class="s f" x="260" y="8" width="112" height="144" rx="8"/>
+<circle class="s f" cx="64" cy="54" r="24"/><circle class="s" cx="64" cy="54" r="14"/><circle class="hl" cx="64" cy="54" r="5"/><path class="s" d="M92 26L66 52"/>
+<path class="s hl" d="M190 28L216 76H164Z"/>${T(190,70,"!","middle","tb2")}
+${PER(290,28,"")}${PER(344,28,"")}${ARR(300,48,330)}
+${[[64,"Vorsatz","mit Wissen","und Willen"],[190,"Fahrlässig","unvorsichtig,","ohne Absicht"],[316,"Anstifter","bringt andere","zur Tat"]].map(([x,a,b,c])=>T(x,108,a,"middle","tb2")+T(x,126,b,"middle","tm")+T(x,142,c,"middle","tm")).join("")}`)},
+abzug:{cap:"Single Action: Der Hahn wird vorher von Hand gespannt, der Abzug ist kurz und leicht. Double Action: Der Abzug spannt den Hahn und löst aus, er ist lang und schwer. DAO = «Double Action only», es geht nur so.",svg:SV(196,"Single Action und Double Action",`
+${T(92,22,"Single Action","middle","tb2")}${T(286,22,"Double Action","middle","tb2")}
+<circle class="s f" cx="70" cy="90" r="5"/><path class="s hl" d="M70 90L44 54L52 48L74 84Z"/><path class="s d" d="M30 66Q28 44 46 40"/>
+<path class="s" d="M118 104Q128 124 116 140"/><path class="s" d="M100 152H124M100 146V158M124 146V158"/>
+<circle class="s f" cx="262" cy="90" r="5"/><path class="s f2" d="M262 90L256 50L264 48L268 86Z"/>
+<path class="s" d="M312 104Q322 124 310 140"/><path class="s" d="M282 152H338M282 146V158M338 146V158"/>
+${T(92,176,"Hahn vorher gespannt,","middle","tm")}${T(92,190,"Abzug kurz","middle","tm")}${T(286,176,"Abzug spannt und löst aus,","middle","tm")}${T(286,190,"Abzug lang","middle","tm")}
+<path class="ld" d="M52 76L38 100"/>${T(32,114,"Hahn")}<path class="ld" d="M124 120L150 112"/>${T(166,110,"Abzug")}`)},
+v0:{cap:"V0 = Mündungsgeschwindigkeit: wie schnell das Geschoss beim Verlassen des Laufs ist. Die Geschossenergie beschreibt, wie viel Wucht es hat.",svg:SV(128,"Geschoss verlässt den Lauf",`
+<rect class="s f2" x="10" y="50" width="160" height="24" rx="2"/><path class="s d" d="M14 62H166"/>
+<path class="ld" d="M180 56H200M176 62H204M180 68H200"/><path class="s f" d="M212 54H238Q258 56 266 62Q258 68 238 70H212Z"/>
+${T(170,38,"Mündung")}${T(240,38,"V0","middle","tb2")}${T(236,100,"Geschwindigkeit an der Mündung")}`)},
+kaliber:{cap:"Kaliber = Durchmesser von Lauf bzw. Geschoss, angegeben in mm oder in Zoll. Die gleiche Patrone hat oft mehrere Namen.",svg:SV(160,"Kaliber als Durchmesser, Zoll und Millimeter",`
+<circle class="s f2" cx="80" cy="72" r="50"/><circle class="s f" cx="80" cy="72" r="22"/><path class="s" d="M60 72H100M64 68L58 72L64 76M96 68L102 72L96 76"/>
+${T(80,148,"Kaliber = Durchmesser","middle","tb2")}
+${[[".22 = 0,22 Zoll ≈ 5,6 mm",44],[".38 = 0,38 Zoll ≈ 9 mm",70],[".45 = 0,45 Zoll ≈ 11,4 mm",96],["1 Zoll = 25,4 mm",122]].map(([t,y])=>T(160,y,t,"start")).join("")}`)},
+reichweite:{cap:"Maximale Schussweite: wie weit ein Geschoss höchstens fliegt, wenn man schräg nach oben schiesst. Sie ist viel grösser als die Distanz, auf die man zielt.",svg:SV(164,"Flugbahn bis zur maximalen Schussweite",`
+<path class="s" d="M10 126H370"/>${PER(28,70,"M14 90L28 86M28 86L44 76")}<circle class="s f" cx="84" cy="108" r="10"/><circle class="hl" cx="84" cy="108" r="3"/>
+<path class="beam" d="M46 74Q190 -40 362 126"/><path class="s" d="M30 142H362M30 136V148M362 136V148"/>
+${T(84,92,"Ziel","middle","tm")}${T(196,160,"maximale Schussweite")}`)},
+geschoss:{cap:"Geschosse: aussen meist ein Mantel (z. B. Tombak), innen der Kern. Ein Hartkerngeschoss hat einen Kern aus Stahl oder Wolfram. Ablagerungen sind Rückstände im Lauf.",svg:SV(184,"Geschosse im Schnitt und Lauf mit Ablagerungen",`
+${BUL(10,14,"s f2")}${T(150,28,"Mantel aussen","start","tb2")}${T(150,46,"Kern innen","start","tm")}
+${BUL(10,70,"s hl")}${T(150,92,"Hartkern (Stahl, Wolfram)","start","tb2")}
+<rect class="s f" x="10" y="132" width="124" height="34" rx="2"/><path class="s d" d="M14 149H130"/>
+<g class="dots">${[22,40,58,76,96,116].map(x=>`<circle cx="${x}" cy="137" r="2.6"/><circle cx="${x+9}" cy="161" r="2.6"/>`).join("")}</g>
+${T(150,146,"Ablagerungen im Lauf","start","tb2")}${T(150,164,"z. B. Blei, Tombak, Nickel","start","tm")}`)}
+});
+/* Frage → Grafiken; "a" = erst nach dem Beantworten zeigen (Bild verrät sonst die Lösung) */
+const QF={1:"spray",2:"patrone",3:"gas",4:"uebergabe",5:"uebergabe",6:"uebergabe",7:"messer",8:"messer",9:"messer",10:"messer",11:"bewilligung",12:"bewilligung",13:"pump",14:"grenze",15:"bewilligung",16:"gas",17:"transport a",18:"bewilligung",19:"messer",20:"antik a",21:"getarnt",22:"getarnt",23:"getarnt",24:"bewilligung",25:"zubehoer a",26:"uebergabe",27:"uebergabe",28:"tresor a",29:"bewilligung",30:"transport a",31:"transport a",32:"messer",33:"uebergabe",34:"uebergabe",35:"grenze",
+36:"notstand",37:"notwehr",38:"notwehr",39:"notwehr",40:"notwehr",41:"notwehr",42:"notstand",43:"schuld a",44:"schuld a",46:"tresor a",47:"warnschuss a",48:"waage",49:"warnschuss a",50:"notwehr a",53:"waage",54:"waage a",55:"waage",56:"notstand",57:"notstand",58:"notwehr a",59:"waage",60:"waage",61:"notwehr",62:"notwehr",63:"notwehr",64:"waage",65:"waage",66:"schuld a",67:"notwehr",68:"notstand",69:"waage",70:"notwehr",71:"notstand",72:"notwehr a",73:"notwehr",74:"notstand a",75:"notstand",76:"waage",77:"waage",78:"notwehr",79:"waage",
+80:"pistole revolver",81:"abzug",82:"abzug",83:"kipplauf a",84:"pistole",85:"visier a",86:"abzug",87:"revolver",88:"schaft a",89:"v0",90:"v0",91:"patrone",92:"kaliber",93:"kaliber",94:"reichweite",95:"reichweite",96:"patrone a",97:"patrone a",98:"patrone",99:"geschoss",100:"geschoss a",101:"kaliber",102:"kaliber",103:"kaliber",104:"kaliber",105:"geschoss a",106:"geschoss"};
+function qFigs(n){const s=(QF[n]||"").split(" ").filter(Boolean),after=s.includes("a");return {f:s.filter(x=>x!=="a"),after}}
+function figHTML(n,revealed){
+  const {f,after}=qFigs(n);if(!f.length)return "";
+  if(after&&!revealed)return `<p class="fighint">Bild zur Erklärung erscheint nach der Antwort.</p>`;
+  return `<div class="qfigs">${f.map(k=>`<figure class="fig">${FIG[k].svg}<figcaption>${FIG[k].cap}</figcaption></figure>`).join("")}</div>`;
+}
+const GF={wes:"uebergabe",veraeusserer:"uebergabe",wtb:"transport",ausnahme:"bewilligung",efwp:"grenze",antik:"antik",da:"abzug",zubehoer:"zubehoer",gas:"gas",spray:"spray",getarnt:"getarnt",kaliber:"kaliber",v0:"v0",spezial:"geschoss",ablagerung:"geschoss",notwehr:"notwehr",notstand:"notstand",verh:"waage",schuld:"schuld",anstifter:"schuld",warnschuss:"warnschuss"};
+G.forEach(g=>{if(!g[4]&&GF[g[0]])g[4]=GF[g[0]]});
+
 document.addEventListener("click",e=>{
   const c=e.target.closest&&e.target.closest(".gchip");if(!c)return;
   const box=c.closest(".gloss"),p=box.querySelector(".gpanel"),open=c.getAttribute("aria-expanded")==="true";
@@ -610,7 +740,7 @@ function render(){
   if(!deck.length){v.innerHTML=`<p class="empty">${S.topic==="wrong"||S.topic==="ever"?"Hier ist noch keine Frage. Mach zuerst einen Durchgang, falsche Antworten landen dann hier.":"Alles erledigt in dieser Auswahl."}</p>`;return}
   if(S.mode==="exam"){renderExam();return}
   if(S.mode==="list"){
-    v.innerHTML=`<div class="list">${deck.map(n=>`<article class="item"><div class="meta"><span>Frage ${n}</span><span class="tag">${topicName(n)}</span></div><p class="q">${esc(D[n-1][0])}</p>${glossHTML(n)}<div class="ans">${ansHTML(n)}</div></article>`).join("")}</div>`;
+    v.innerHTML=`<div class="list">${deck.map(n=>`<article class="item"><div class="meta"><span>Frage ${n}</span><span class="tag">${topicName(n)}</span></div><p class="q">${esc(D[n-1][0])}</p>${figHTML(n,true)}${glossHTML(n)}<div class="ans">${ansHTML(n)}</div></article>`).join("")}</div>`;
     return;
   }
   if(pos>=deck.length)pos=deck.length-1;
@@ -622,6 +752,7 @@ function render(){
    <div class="card">
     <div class="meta"><span>Frage ${n} · ${pos+1}/${deck.length}</span><span>${status(n)} <span class="tag">${topicName(n)}</span></span></div>
     <p class="q">${esc(D[n-1][0])}</p>
+    ${figHTML(n,Q.checked)}
     ${glossHTML(n)}
     <p class="hint" style="margin:0">Klicke alle richtigen Antworten an. Ein falscher Klick zählt als nicht gewusst.</p>
     <div class="opts">${Q.opts.map((o,i)=>{
@@ -712,7 +843,7 @@ function renderExam(){
   v.innerHTML=`<div class="exam">${head}<nav class="tabs" id="tabs">${tabs}</nav>
     <section class="epanel"><div class="etop"><span><b>Aufgabe ${cur+1}</b>${X.done?"":`<button class="pinb" id="x-pin" aria-pressed="${X.pin.includes(n)}">${X.pin.includes(n)?"Markiert":"Markieren"}</button>`}</span>
       <span class="pts">${X.done?(xRight(n)?"1.00":"0.00")+" / ":""}1.00 Punkt</span></div>
-      <div class="egrid"><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><p class="q">${esc(D[n-1][0])}</p>${X.done?glossHTML(n):""}</div><div class="opts">${opts}</div></div>
+      <div class="egrid"><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><p class="q">${esc(D[n-1][0])}</p>${X.done?figHTML(n,true)+glossHTML(n):""}</div><div class="opts">${opts}</div></div>
       <div class="meta"><span>Katalog-Frage ${n}</span><span class="tag">${topicName(n)}</span></div>
       <div class="enav"><button class="btn nav" id="x-prev" ${cur===0?"disabled":""}>← Zurück</button><button class="btn nav" id="x-next" ${cur>=X.qs.length-1?"disabled":""}>Weiter →</button></div></section></div>`;
   const t=v.querySelector(".tab.cur");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
