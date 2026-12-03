@@ -11,18 +11,18 @@
 /* Einspaltiges Lernlayout: Steuerleiste, darunter eine Karte oder die ganze Liste */
 :root{
   --bg:#fafafa; --surface:#ffffff; --ink:#09090b; --muted:#71717a; --line:#e4e4e7;
-  --accent:#09090b; --accent-soft:#f4f4f5; --ok:#15803d; --ok-soft:#f0fdf4; --bad:#b91c1c; --bad-soft:#fef2f2;
+  --accent:#09090b; --accent-soft:#f4f4f5; --ok:#15803d; --ok-soft:#f0fdf4; --bad:#b91c1c; --bad-soft:#fef2f2; --hl:#c2410c; --hl-soft:#ffedd5;
   --shadow:0 1px 2px rgba(9,9,11,.04),0 1px 3px rgba(9,9,11,.06);
   --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease-out:cubic-bezier(.23,1,.32,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#09090b; --surface:#131316; --ink:#fafafa; --muted:#a1a1aa; --line:#27272a;
-  --accent:#fafafa; --accent-soft:#1c1c20; --ok:#4ade80; --ok-soft:#14261a; --bad:#f87171; --bad-soft:#2a1618;
+  --accent:#fafafa; --accent-soft:#1c1c20; --ok:#4ade80; --ok-soft:#14261a; --bad:#f87171; --bad-soft:#2a1618; --hl:#fb923c; --hl-soft:#3a2214;
   --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#09090b; --surface:#131316; --ink:#fafafa; --muted:#a1a1aa; --line:#27272a;
-  --accent:#fafafa; --accent-soft:#1c1c20; --ok:#4ade80; --ok-soft:#14261a; --bad:#f87171; --bad-soft:#2a1618;
+  --accent:#fafafa; --accent-soft:#1c1c20; --ok:#4ade80; --ok-soft:#14261a; --bad:#f87171; --bad-soft:#2a1618; --hl:#fb923c; --hl-soft:#3a2214;
   --shadow:0 1px 2px rgba(0,0,0,.4); color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px;display:flex;flex-direction:column;gap:16px}
@@ -110,6 +110,28 @@ button:active{transform:scale(.97)}
 .start{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
 .start h2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}
 .start p{margin:0;color:var(--muted);max-width:62ch}
+.gloss{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.grow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gchip{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px dashed var(--muted);background:var(--surface);color:var(--ink)}
+.gchip[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-style:solid;border-color:var(--ink)}
+.gimg{font-size:10px;color:var(--hl)}
+.gpanel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.gentry{display:flex;flex-direction:column;gap:8px}.gentry b{font-weight:600}.gentry p{margin:0;max-width:65ch}
+.fig{margin:4px 0 0;display:flex;flex-direction:column;gap:8px}
+.fig svg{width:100%;max-width:460px;height:auto;display:block}
+.fig .s{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.fig .f{fill:var(--surface)}.fig .f2{fill:var(--line)}
+.fig .hl{fill:var(--hl-soft);stroke:var(--hl);stroke-width:1.6}
+.fig .hlr{stroke:var(--hl);stroke-width:4;fill:none}
+.fig .d{stroke-dasharray:4 3}
+.fig .dots circle{fill:var(--muted)}
+.fig .ld path{stroke:var(--muted);stroke-width:1;fill:none}
+.fig .t text,.fig text.t{font:500 12px var(--ui);fill:var(--ink)}
+.fig figcaption{font-size:13px;color:var(--muted);max-width:65ch}
+.glist{display:flex;flex-direction:column;gap:24px}.gsec{display:flex;flex-direction:column;gap:10px}
+.gsec h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.gnote{color:var(--muted);font-size:12.5px;margin:0}
+@media (hover:hover) and (pointer:fine){.gchip:hover{border-style:solid}}
 @media (max-width:640px){.egrid{grid-template-columns:1fr}}
 @media (max-width:520px){.actions{grid-template-columns:1fr 1fr}.actions .nav{order:2}.actions #check,.actions #next2{grid-column:1/-1!important}.keys{display:none}}
 @media (hover:hover) and (pointer:fine){
@@ -131,7 +153,7 @@ button:active{transform:scale(.97)}
 <div class="wrap">
   <header>
     <h1>Prüfung <span>Waffentragen</span></h1>
-    <p>Alle 106 Fragen des fedpol-Fragenkatalogs (Stand 02.10.2019). Quiz: sofortiges Feedback pro Frage. Prüfung: alles ankreuzen, am Schluss einreichen. Die falschen Vorschläge sind ergänzt, die richtigen stammen aus dem Katalog.</p>
+    <p>Alle 106 Fragen des fedpol-Fragenkatalogs (Stand 02.10.2019). Quiz: sofortiges Feedback pro Frage. Prüfung: alles ankreuzen, am Schluss einreichen. Die falschen Vorschläge sind ergänzt, die richtigen stammen aus dem Katalog. Unbekannte Wörter: unter jeder Frage auf einen Begriff tippen oder Modus «Begriffe» öffnen.</p>
   </header>
 
   <section class="bar" aria-label="Einstellungen">
@@ -139,6 +161,7 @@ button:active{transform:scale(.97)}
       <button class="chip" data-mode="cards" id="m-cards">Quiz</button>
       <button class="chip" data-mode="exam" id="m-exam">Prüfung</button>
       <button class="chip" data-mode="list" id="m-list">Liste lesen</button>
+      <button class="chip" data-mode="gloss" id="m-gloss">Begriffe</button>
       <button class="chip" id="shuffle" aria-pressed="false">Mischen</button>
     </div>
     <div class="row" id="filters"><span class="lbl">Thema</span></div>
@@ -151,11 +174,175 @@ button:active{transform:scale(.97)}
 
   <main id="view"></main>
   <footer class="foot">
-    <p>Privates Lernprojekt, kein offizielles Angebot des Bundes. Fragen und richtige Antworten stammen aus dem öffentlich publizierten Fragenkatalog «Prüfung Waffentragen» des Bundesamts für Polizei fedpol (Stand 02.10.2019). Die falschen Antwortvorschläge sind selbst ergänzt. Massgebend sind die Unterlagen von <a href="https://www.fedpol.admin.ch" rel="noopener">fedpol.admin.ch</a>; Angaben ohne Gewähr.</p>
+    <p>Privates Lernprojekt, kein offizielles Angebot des Bundes. Fragen und richtige Antworten stammen aus dem öffentlich publizierten Fragenkatalog «Prüfung Waffentragen» des Bundesamts für Polizei fedpol (Stand 02.10.2019). Die falschen Antwortvorschläge, die Begriffserklärungen und die Zeichnungen sind selbst erstellt. Massgebend sind die Unterlagen von <a href="https://www.fedpol.admin.ch" rel="noopener">fedpol.admin.ch</a>; Angaben ohne Gewähr.</p>
   </footer>
 </div>
 
 <script>
+/* ---------- Begriffe & Erklärgrafiken (eigene Zeichnungen) ---------- */
+const FIG={
+pistole:{cap:"Pistole: Die Patronen stecken im Magazin im Griff. Der Verschluss (Schlitten) gleitet beim Schuss zurück und lädt die nächste Patrone.",svg:`<svg viewBox="0 0 380 215" role="img" aria-label="Pistole mit beschrifteten Teilen">
+<rect class="s f" x="150" y="57" width="150" height="15" rx="2"/>
+<path class="s f2" d="M62 84H290V98H160L121 104L107 198H50L57 120Z"/>
+<path class="s d" d="M70 112H109L98 192H60Z"/>
+<path class="s" d="M160 98Q160 130 132 128L118 124"/><path class="s" d="M142 100Q149 112 140 121"/>
+<rect class="s f" x="60" y="50" width="232" height="34" rx="4"/>
+<rect class="s f" x="292" y="58" width="12" height="14" rx="1"/>
+<rect class="hl" x="278" y="44" width="7" height="6"/><path class="hl" d="M64 50V43H70V48H76V43H82V50Z"/>
+<g class="ld"><path d="M176 50V32M282 44L300 24M73 43L52 26M300 72L324 104M146 112L186 128M88 160L140 160M104 186L150 186"/></g>
+<g class="t"><text x="176" y="26" text-anchor="middle">Verschluss (Schlitten)</text><text x="304" y="20">Korn</text><text x="48" y="20" text-anchor="middle">Kimme</text><text x="328" y="110">Lauf</text><text x="190" y="134">Abzug</text><text x="144" y="164">Magazin</text><text x="154" y="190">Griffstück</text></g></svg>`},
+revolver:{cap:"Revolver: Die Patronen stecken in der Trommel. Sie dreht sich bei jedem Abzug weiter. Revolver haben immer eine Trommel, Pistolen ein Magazin.",svg:`<svg viewBox="0 0 380 215" role="img" aria-label="Revolver mit beschrifteten Teilen">
+<path class="s f2" d="M108 52H206V114H162L132 120L120 200H62L72 122L96 98V60Z"/>
+<rect class="s f" x="206" y="62" width="150" height="17" rx="2"/><rect class="hl" x="344" y="55" width="7" height="7"/>
+<rect class="s hl" x="126" y="58" width="76" height="52" rx="6"/>
+<path class="s" d="M130 72H198M130 84H198M130 96H198"/>
+<path class="s f" d="M108 62L90 42L99 37L118 55Z"/>
+<path class="s" d="M168 114Q168 148 140 144L130 132"/><path class="s" d="M150 118Q157 130 148 138"/>
+<g class="ld"><path d="M280 62V36M164 58V30M92 42L66 28M190 114L226 132M152 132L198 156M84 165L50 165"/></g>
+<g class="t"><text x="280" y="30" text-anchor="middle">Lauf</text><text x="164" y="24" text-anchor="middle">Trommel</text><text x="62" y="22" text-anchor="middle">Hahn</text><text x="230" y="137">Rahmen</text><text x="202" y="161">Abzug</text><text x="46" y="169" text-anchor="end">Griff</text></g></svg>`},
+visier:{cap:"Offene Visierung = Kimme (hinten, Kerbe) + Korn (vorne, Stift). Beim Zielen steht das Korn mittig in der Kimme, oben bündig. Das Ziel sitzt auf dem Korn.",svg:`<svg viewBox="0 0 360 175" role="img" aria-label="Kimme und Korn von hinten gesehen">
+<circle class="s d" cx="180" cy="54" r="28"/><circle class="hl" cx="180" cy="54" r="4"/>
+<rect class="hl" x="174" y="88" width="12" height="70"/>
+<path class="s f2" d="M60 88H164V112H196V88H300V160H60Z"/>
+<g class="ld"><path d="M190 100L240 76M200 40L240 30"/></g>
+<g class="t"><text x="244" y="80">Korn (vorne)</text><text x="244" y="34">Ziel</text><text x="110" y="134" text-anchor="middle">Kimme (hinten)</text></g></svg>`},
+patrone:{cap:"Aufbau einer Kugelpatrone: Hülse, Geschoss, Treibladung (Pulver) und Zündelement. Zentralfeuer: Zündhütchen in der Mitte des Bodens. Randfeuer (z. B. .22 l.r.): Zündsatz im Rand.",svg:`<svg viewBox="0 0 380 265" role="img" aria-label="Patrone im Schnitt und Patronenboden">
+<rect class="s f2" x="52" y="66" width="11" height="68" rx="1"/>
+<rect class="s f2" x="62" y="70" width="150" height="60"/>
+<g class="dots">${Array.from({length:48},(_,i)=>`<circle cx="${80+(i%12)*10+(Math.floor(i/12)%2)*5}" cy="${84+Math.floor(i/12)*11}" r="2.4"/>`).join("")}</g>
+<path class="s f" d="M212 74H250Q300 80 314 100Q300 120 250 126H212Z"/>
+<rect class="hl" x="52" y="92" width="11" height="16"/>
+<g class="ld"><path d="M136 70V48M268 80L280 50M136 120V150M57 108L50 160"/></g>
+<g class="t"><text x="136" y="42" text-anchor="middle">Hülse</text><text x="284" y="44" text-anchor="middle">Geschoss</text><text x="136" y="164" text-anchor="middle">Treibladung (Pulver)</text><text x="20" y="176">Zündelement</text></g>
+<text class="t" x="20" y="226">Boden von hinten:</text>
+<circle class="s f2" cx="210" cy="222" r="22"/><circle class="hl" cx="210" cy="222" r="7"/>
+<circle class="s f2" cx="310" cy="222" r="22"/><circle class="s hlr" cx="310" cy="222" r="19"/>
+<g class="t"><text x="210" y="260" text-anchor="middle">Zentralfeuer</text><text x="310" y="260" text-anchor="middle">Randfeuer</text></g></svg>`},
+kipplauf:{cap:"Kipplaufwaffe: Die Läufe kippen am Scharnier nach unten, zum Laden und Entladen. Flinte = glatter Lauf für Schrot. Büchse = gezogener Lauf für Kugelpatronen. Drilling = drei Läufe.",svg:`<svg viewBox="0 0 380 250" role="img" aria-label="Geöffnete Kipplaufwaffe und Laufmündungen">
+<path class="s f2" d="M12 74L120 58V96L22 122Z"/>
+<rect class="s f2" x="120" y="56" width="42" height="36" rx="3"/>
+<g transform="rotate(20 162 88)"><rect class="s f" x="162" y="70" width="160" height="18" rx="2"/><path class="s" d="M166 79H318"/></g>
+<circle class="hl" cx="162" cy="88" r="5"/>
+<path class="s d" d="M300 40Q336 70 318 116"/><path class="s" d="M312 108L318 118L326 110"/>
+<g class="ld"><path d="M162 92L150 130"/></g>
+<g class="t"><text x="150" y="146" text-anchor="middle">Scharnier</text><text x="236" y="36" text-anchor="middle">Läufe kippen ab</text></g>
+<g transform="translate(0 6)">
+<circle class="s f2" cx="52" cy="196" r="13"/><circle class="s f2" cx="80" cy="196" r="13"/>
+<g class="rif"><circle class="s f2" cx="168" cy="196" r="13"/><circle class="s f2" cx="196" cy="196" r="13"/><path class="s" d="M168 186V190M168 202V206M158 196H162M174 196H178M196 186V190M196 202V206M186 196H190M202 196H206"/></g>
+<circle class="s f2" cx="286" cy="190" r="12"/><circle class="s f2" cx="312" cy="190" r="12"/><circle class="s f2" cx="299" cy="213" r="8"/><path class="s" d="M299 207V209M299 217V219M293 213H295M303 213H305"/>
+<g class="t"><text x="66" y="234" text-anchor="middle">Doppelflinte</text><text x="182" y="234" text-anchor="middle">Doppelbüchse</text><text x="299" y="238" text-anchor="middle">Drilling</text></g></g></svg>`},
+pump:{cap:"Pump-Action (Vorderschaftrepetierer): Man lädt nach, indem man den Vorderschaft zurück- und wieder nach vorne schiebt.",svg:`<svg viewBox="0 0 380 150" role="img" aria-label="Flinte mit Vorderschaft">
+<path class="s f2" d="M10 74L112 58V90L20 108Z"/>
+<rect class="s f2" x="112" y="54" width="60" height="36" rx="3"/>
+<rect class="s f" x="172" y="56" width="196" height="12" rx="2"/>
+<rect class="s f" x="172" y="70" width="150" height="10" rx="2"/>
+<rect class="s hl" x="198" y="66" width="86" height="22" rx="6"/>
+<path class="s" d="M140 90Q140 112 122 110"/>
+<path class="s" d="M206 112H276M214 105L204 112L214 119M268 105L278 112L268 119"/>
+<g class="ld"><path d="M240 66V40"/></g>
+<g class="t"><text x="240" y="34" text-anchor="middle">Vorderschaft</text><text x="241" y="138" text-anchor="middle">zurück und vor = repetieren</text></g></svg>`},
+messer:{cap:"Oben ein Einhandmesser (Klinge mit einer Hand ausklappbar). Laut Katalog darf man es nur tragen, wenn die Umstände es rechtfertigen, sonst ist es missbräuchliches Tragen eines gefährlichen Gegenstandes. Unten: ein Dolch mit symmetrischer, spitz zulaufender Klinge gilt als Waffe, ein asymmetrischer Dolch (z. B. mit Säge am Rücken) nicht.",svg:`<svg viewBox="0 0 380 270" role="img" aria-label="Klappmesser und zwei Dolcharten">
+<rect class="s f2" x="40" y="48" width="130" height="28" rx="12"/>
+<path class="s f" d="M170 52H282Q322 56 342 64Q302 78 262 78H170Z"/>
+<circle class="hl" cx="184" cy="60" r="4.5"/>
+<path class="s" d="M170 96H342M170 90V102M342 90V102"/><path class="s" d="M40 118H342M40 112V124M342 112V124"/>
+<g class="t"><text x="256" y="92" text-anchor="middle">Klinge</text><text x="190" y="114" text-anchor="middle">Gesamtlänge</text><text x="188" y="40">Daumenpin (Einhand)</text></g>
+<rect class="s f2" x="20" y="194" width="62" height="16" rx="5"/><rect class="s f2" x="82" y="182" width="7" height="40" rx="2"/>
+<path class="s f" d="M89 192L182 202L89 212Z"/><path class="s" d="M89 202H176"/>
+<rect class="s f2" x="200" y="194" width="58" height="16" rx="5"/><rect class="s f2" x="258" y="182" width="7" height="40" rx="2"/>
+<path class="s f" d="M265 192H350L368 199Q330 214 265 214Z"/>
+<path class="s" d="M270 192L274 187L278 192L282 187L286 192L290 187L294 192L298 187L302 192L306 187L310 192L314 187L318 192"/>
+<g class="t"><text x="100" y="244" text-anchor="middle">symmetrisch</text><text x="100" y="260" text-anchor="middle">= Dolch (Waffe)</text><text x="300" y="244" text-anchor="middle">asymmetrisch, Säge</text><text x="300" y="260" text-anchor="middle">(keine Waffe)</text></g></svg>`},
+schaft:{cap:"Klapp- oder Teleskopschaft: Lässt sich eine halbautomatische Handfeuerwaffe so ohne Funktionsverlust auf unter 60 cm kürzen, gilt sie als verboten.",svg:`<svg viewBox="0 0 380 205" role="img" aria-label="Gewehr mit ausgeklapptem und eingeklapptem Schaft">
+<path class="s hl" d="M20 44H104V56L28 72Z"/>
+<rect class="s f2" x="104" y="36" width="90" height="26" rx="3"/><rect class="s f" x="194" y="42" width="150" height="10" rx="2"/><rect class="s f2" x="150" y="62" width="16" height="26" rx="2"/>
+<path class="s" d="M20 98H344M20 92V104M344 92V104"/><text class="t" x="182" y="118" text-anchor="middle">ausgeklappt</text>
+<rect class="s f2" x="104" y="130" width="90" height="26" rx="3"/><rect class="s f" x="194" y="136" width="150" height="10" rx="2"/>
+<path class="s hl d" d="M108 156H186V164H112Z"/>
+<path class="s" d="M104 178H344M104 172V184M344 172V184"/><text class="t" x="224" y="198" text-anchor="middle">eingeklappt: unter 60 cm → verboten</text></svg>`}
+};
+const G=[
+/* Bewilligungen & Begriffe */
+["veraeusserer","Veräusserer","Wer die Waffe abgibt, also verkauft, verschenkt oder verleiht. Einfach gesagt: der Verkäufer.",/Veräusserer|überträgt|Übertragung/i,"",1],
+["erwerber","Erwerber","Wer die Waffe bekommt oder kauft. Einfach gesagt: der Käufer.",/Erwerber/i,"",1],
+["wes","Waffenerwerbsschein","Bewilligung der Kantonspolizei, die man zum Kaufen der meisten Feuerwaffen braucht (z. B. Pistole, Revolver, Pump-Action). Er erlaubt nur den Erwerb, nicht das Tragen.",/Waffenerwerbsschein/i,"",1],
+["wtb","Waffentragbewilligung","Bewilligung, eine Waffe in der Öffentlichkeit bei sich zu tragen. Gilt höchstens 5 Jahre. Ohne sie darf man eine Waffe nur transportieren: ohne Munition im Magazin, Waffe und Munition getrennt, auf direktem Weg (z. B. zum Schiessstand).",/Tragbewilligung|Waffenträger|transport|Schiessstand/i,"",1],
+["ausnahme","Kantonale Ausnahmebewilligung","Spezielle Bewilligung des Kantons für verbotene Waffen, z. B. Seriefeuerwaffen, Sturmgewehre oder Halbautomaten mit grossem Magazin. Wird nur mit besonderem Grund erteilt.",/Ausnahmebewilligung/i,"",1],
+["zsw","Zentralstelle Waffen","Fachstelle beim Bundesamt für Polizei (fedpol). Zuständig u. a. für Einfuhrgenehmigungen und für Bewilligungen bei getarnten Waffen.",/Zentralstelle Waffen|Einfuhr/i,"",1],
+["efwp","EFWP (Europäischer Feuerwaffenpass)","Ausweis, mit dem man eigene Waffen auf Reisen im Schengen-Raum mitnehmen darf, z. B. an einen Schiesswettkampf.",/EFWP/,"",1],
+["beistand","Umfassende Beistandschaft","Massnahme des Erwachsenenschutzes: Eine Person kann ihre Angelegenheiten nicht mehr selbst regeln, ein Beistand handelt für sie. Sie bekommt keinen Waffenerwerbsschein.",/Beistandschaft|vorsorgebeauftragt/i,"",1],
+["antik","Antike Waffe","Laut Katalog: Feuerwaffen, die vor 1870 hergestellt wurden, sowie Hieb-, Stich- und andere Waffen von vor 1900.",/antik/i,"",1],
+/* Waffen & Technik */
+["faust","Faustfeuerwaffe","Feuerwaffe, die man mit einer Hand halten kann: Pistole oder Revolver.",/Faustfeuerwaffe|Pistole|Sportpistole/i,"pistole",0],
+["revolver","Revolver","Faustfeuerwaffe mit drehbarer Trommel statt Magazin.",/Revolver|Trommel|Rahmen/i,"revolver",0],
+["hand","Handfeuerwaffe","Feuerwaffe, die man mit beiden Händen hält und an der Schulter anschlägt, z. B. Gewehr oder Flinte.",/Handfeuerwaffe|Gewehr|Karabiner/i,"",0],
+["magazin","Magazin / Ladevorrichtung","Behälter für die Patronen, der die Waffe nachlädt. Eine «Ladevorrichtung mit hoher Kapazität» heisst: über 20 Patronen bei Faustfeuerwaffen, über 10 bei Handfeuerwaffen. Damit gilt die Waffe als verboten.",/Magazin|Ladevorrichtung|Schuss Magazin/i,"pistole",0],
+["verschluss","Verschluss","Waffenteil, das den Lauf hinten abschliesst und die Patrone zuführt (bei der Pistole der Schlitten). «Unter Verschluss» heisst dagegen: eingeschlossen aufbewahrt.",/Verschluss/i,"pistole",0],
+["visier","Kimme und Korn","Die offene Visierung zum Zielen: hinten die Kimme (Kerbe), vorne das Korn (Stift).",/Kimme|Korn\b|Visierung/i,"visier",0],
+["da","Double Action / Single Action","Double Action (Spannabzug): Der Abzug spannt den Hahn und löst den Schuss in einer Bewegung aus. Das ist ein langer, schwerer Abzug. DAO heisst «Double Action only», es geht nur so. Single Action: Der Hahn wird vorher von Hand gespannt, der Abzug ist kurz und leicht.",/Double Action|DAO|Spannabzug|Single Action/i,"",0],
+["serie","Seriefeuerwaffe","Schiesst weiter, solange man den Abzug drückt (Dauerfeuer, «vollautomatisch»). Grundsätzlich verboten.",/Seriefeuer|vollautomatisch/i,"",0],
+["halbauto","Halbautomatisch","Pro Abzug genau ein Schuss, nachgeladen wird automatisch. Eine «umgebaute Seriefeuerwaffe» ist ein ehemaliger Vollautomat, der nur noch halbautomatisch schiesst.",/halbautomatisch/i,"",0],
+["ordonnanz","Ordonnanzwaffe","Waffe der Schweizer Armee, z. B. das Sturmgewehr oder der Karabiner 31 (ein altes Armeegewehr, Modell 1931).",/Ordonnanz|Karabiner 31|Sturmgewehr/i,"",0],
+["pump","Pump-Action","Flinte, bei der man durch Hin- und Herschieben des Vorderschafts nachlädt.",/Pump-Action|Vorderschaftrepetierer/i,"pump",0],
+["kipplauf","Kipplaufwaffe","Waffe, deren Läufe zum Laden abgekippt werden. Doppelflinte = 2 Schrotläufe, Doppelbüchse = 2 Kugelläufe, Drilling = 3 Läufe.",/Kipplauf|Doppelbüchse|Doppelflinte|Drilling/i,"kipplauf",0],
+["schaft","Klapp- oder Teleskopschaft","Ein Schaft (Teil an der Schulter), den man einklappen oder einschieben kann, damit die Waffe kürzer wird.",/Klapp- oder Teleskopschaft|60 cm/i,"schaft",0],
+["zubehoer","Waffenzubehör","Teile, die man an eine Waffe anbauen kann und die gesetzlich geregelt sind: Schalldämpfer (dämpft den Knall), Laserzielgerät (Laserpunkt zum Zielen), Nachtsichtzielgerät (Zielen im Dunkeln) und Granatwerfer-Aufsätze.",/Zubehör|Schalldämpfer|Laserziel|Nachtsicht|Granatwerfer/i,"",0],
+["gas","Gasschusswaffe","Waffe, die Reizgas- oder Knallpatronen verschiesst. Mit einem Abschussbecher (Aufsatz vorne) kann man pyrotechnische Gegenstände wie Leuchtkugeln verschiessen.",/Gasschuss|Abschussbecher|pyrotechnisch/i,"",0],
+["druckluft","Druckluft- und CO2-Waffe","Luftgewehr oder Luftpistole: schiesst kleine Kugeln (Diabolos) mit Druckluft oder einer CO2-Kapsel.",/Druckluft|CO2/i,"",0],
+["spray","Reizstoffspray (CN)","CN und CS sind Reizgase. Ein Spray mit CN gilt laut Katalog als Waffe und braucht einen Waffenerwerbsschein.",/\bCN\b|Selbstverteidigungsspray/,"",0],
+["getarnt","Getarnte Waffe","Waffe, die wie ein Alltagsgegenstand aussieht, z. B. ein Spazierstock mit Klinge oder Schusswaffe oder ein Feuerzeug in Pistolenform. Einfuhr nur mit Bewilligung der Zentralstelle Waffen.",/Spazierstock|Feuerzeug/i,"",0],
+["messer","Messer, Dolch und gefährlicher Gegenstand","Einhändig bedienbares Klappmesser: lässt sich mit einer Hand aufklappen. Dolch: Messer mit symmetrischer, spitz zulaufender Klinge, gilt als Waffe. Ein «gefährlicher Gegenstand» (z. B. Taschenmesser, Werkzeug) ist keine Waffe. Man darf ihn aber nur tragen, wenn die Situation es rechtfertigt, sonst kann er eingezogen werden.",/Messer|Dolch|gefährliche[ns]? Gegenstand/i,"messer",0],
+/* Munition */
+["patrone","Patrone (Aufbau)","Eine Kugelpatrone besteht aus Geschoss, Treibladung (Pulver), Hülse und Zündelement.",/Patrone|Geschoss|Hülse|Treibladung|Zündelement|Zündung|Zentralfeuer|Randfeuer|Munition/i,"patrone",0],
+["kaliber","Kaliber","Durchmesser von Lauf bzw. Geschoss. Er wird in mm (9 mm) oder in Zoll angegeben (.38 = 0,38 Zoll, etwa 9 mm). Die gleiche Patrone kann mehrere Namen haben, z. B. 9 mm Parabellum = 9 mm Luger = 9x19. «l.r.» heisst Long Rifle, eine kleine Randfeuerpatrone .22.",/Kaliber|\bmm\b|\.22|\.38|\.45|\.357|\.380|Luger|Parabellum|Browning|Makarov|Long Rifle|l\.r\./i,"",0],
+["v0","V0 und Geschossenergie","V0 = Mündungsgeschwindigkeit, also wie schnell das Geschoss den Lauf verlässt (m/s oder ft/s). Die Geschossenergie wird in Joule oder ft/lbs angegeben.",/V0|Geschossenergie|Joule|ft\/lbs|Schussweite/i,"",0],
+["pulver","Pulver","Nitrocellulosepulver (rauchschwach) ist das heutige Treibmittel. Schwarzpulver ist das alte, stark rauchende Pulver.",/Pulver/i,"",0],
+["spezial","Spezielle Munition","Hartkerngeschoss: Kern aus hartem Material (Stahl, Wolfram), durchschlägt viel. Markiermunition: nur Zündsatz und Farb-Markierladung, kein Geschoss. «Schadstoffarm»: Zündung ohne Schwermetalle, Blei am Heck abgedeckt.",/Hartkern|Markier|Schadstoffarm|Cleanfire|Sintox/i,"",0],
+["ablagerung","Geschossablagerungen","Rückstände des Geschosses im Lauf: Blei (Verbleiung), Tombak (Kupferlegierung des Geschossmantels) oder Nickel.",/Ablagerung|Verbleiung|Tombak|Blei/i,"",0],
+/* Recht */
+["notwehr","Notwehr","Man darf sich gegen einen rechtswidrigen Angriff auf sich oder andere wehren, solange der Angriff dauert, und nur so stark wie nötig (Art. 15 StGB). Das gilt auch zum Schutz von Eigentum, aber nur verhältnismässig. Gegen Tiere gibt es keine Notwehr, das ist Notstand.",/Notwehr|Angriff|angegriffen/i,"",2],
+["exzess","Notwehrexzess","Man wehrt sich stärker als nötig und überschreitet die Notwehr. Der Richter mildert dann die Strafe oder spricht frei, wenn man aus entschuldbarer Aufregung oder Bestürzung handelte.",/überschritten|überschreitet|Grenzen der Notwehr|Exzess/i,"",2],
+["notstand","Notstand","Man begeht eine an sich strafbare Tat (z. B. ein fremdes Velo nehmen, eine Tür aufschiessen, einen Hund erschiessen), um sich oder andere aus einer unmittelbaren Gefahr zu retten. Erlaubt, wenn man so höherwertige Interessen schützt (Art. 17 StGB).",/Notstand/i,"",2],
+["verh","Verhältnismässig / angemessen","Die Abwehr darf nicht stärker sein als nötig. Leben und Gesundheit wiegen schwerer als Geld oder Sachen. Auf einen fliehenden, unbewaffneten Dieb schiessen ist deshalb nie erlaubt.",/verhältnismässig|angemessen|Vermögen|Portemonnaie|Handtasche|Kasse/i,"",2],
+["widerrecht","Widerrechtlich / rechtswidrig","Gegen das Recht. Eine Polizeikontrolle oder Verhaftung ist kein widerrechtlicher Angriff, dagegen darf man sich nicht wehren.",/widerrechtlich|rechtswidrig/i,"",2],
+["dritte","Unbeteiligte Dritte","Personen, die mit der Situation nichts zu tun haben, z. B. Passanten oder ein Autofahrer. Man darf sie nicht gefährden oder nötigen, um sein Eigentum zu retten.",/Dritte|unbeteiligt/i,"",2],
+["schuld","Vorsätzlich / fahrlässig","Vorsätzlich heisst mit Wissen und Willen. Fahrlässig heisst aus Unvorsichtigkeit, ohne Absicht («pflichtwidrige Unvorsichtigkeit»).",/vorsätzlich|fahrlässig|pflichtwidrig/i,"",2],
+["anstifter","Anstifter","Wer jemand anderen vorsätzlich dazu bringt, eine Straftat zu begehen. Er wird gleich bestraft wie der Täter.",/Anstift|angestiftet/i,"",2],
+["strafantrag","Strafantrag","Erklärung der geschädigten Person, dass eine Tat verfolgt werden soll (bei sogenannten Antragsdelikten). Er kann zurückgezogen werden.",/Strafantrag/i,"",2],
+["sachbesch","Sachbeschädigung","Eine fremde Sache beschädigen oder zerstören. Wer ein fremdes Tier tötet, kann deswegen belangt werden.",/Sachbeschädigung/i,"",2],
+["urkunde","Urkundenfälschung","Ein Dokument fälschen oder ein gefälschtes benutzen, z. B. einen falschen Waffenerwerbsschein vorweisen.",/Urkunde/i,"",2],
+["strafreg","Strafregister","Amtliches Verzeichnis der Verurteilungen. Registriert werden vor allem Verbrechen und Vergehen (schwere und mittlere Straftaten).",/Strafregister/i,"",2],
+["warnschuss","Warnschuss","Ein Schuss in die Luft oder daneben, um jemanden abzuschrecken. Er ist gefährlich für Unbeteiligte und laut Katalog z. B. gegen Sprayer oder bei einer Schlägerei nicht erlaubt.",/Warnschuss/i,"",2]
+];
+const GBY=Object.fromEntries(G.map(g=>[g[0],g]));
+const GROUP=["Bewilligungen & Begriffe","Waffen, Technik & Munition","Notwehr & Strafrecht"];
+function termsFor(n){
+  const txt=[D[n-1][0],...D[n-1][1],...(W[n-1]||[])].join(" ");
+  const legal=n>=36&&n<=79;
+  return G.filter(g=>g[3].test(txt)&&!(legal&&g[5]===0)).map(g=>g[0]).slice(0,7);
+}
+function glossHTML(n){
+  const t=termsFor(n);if(!t.length)return "";
+  return `<div class="gloss"><div class="grow"><span class="lbl">Begriffe</span>${t.map(id=>`<button class="gchip" data-g="${id}" aria-expanded="false">${GBY[id][1]}${GBY[id][4]?' <span class="gimg" aria-hidden="true">▣</span>':""}</button>`).join("")}</div><div class="gpanel" hidden></div></div>`;
+}
+function gEntry(id,seen){
+  const g=GBY[id];let f=g[4]?FIG[g[4]]:null;
+  if(f&&seen){if(seen.has(g[4]))f=null;else seen.add(g[4])}
+  return `<div class="gentry"><b>${g[1]}</b><p>${g[2]}</p>${f?`<figure class="fig">${f.svg}<figcaption>${f.cap}</figcaption></figure>`:""}</div>`;
+}
+function renderGlossary(){
+  const seen=new Set();
+  return `<div class="glist">${GROUP.map((name,gi)=>`<section class="gsec"><h2>${name}</h2>${G.filter(g=>g[5]===gi).map(g=>`<article class="item gitem">${gEntry(g[0],seen)}</article>`).join("")}</section>`).join("")}
+  <p class="gnote">Erklärungen und Zeichnungen sind selbst erstellt, vereinfacht und nicht Teil des offiziellen Katalogs. Massgebend sind der Fragenkatalog und das Gesetz.</p></div>`;
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest&&e.target.closest(".gchip");if(!c)return;
+  const box=c.closest(".gloss"),p=box.querySelector(".gpanel"),open=c.getAttribute("aria-expanded")==="true";
+  box.querySelectorAll(".gchip").forEach(b=>b.setAttribute("aria-expanded","false"));
+  if(open){p.hidden=true;p.innerHTML="";return}
+  c.setAttribute("aria-expanded","true");p.innerHTML=gEntry(c.dataset.g);p.hidden=false;
+});
+
 const D=[
 ["Ist ein Selbstverteidigungsspray mit dem Reizstoff CN eine Waffe im Sinne des Waffengesetzes?",["Ja, dieser Spray ist eine Waffe und kann nur mit einem Waffenerwerbsschein erworben werden."]],
 ["Artikel 26 der Waffenverordnung verbietet gewisse Arten von Munition. Dürfen Sie noch vorrätige Munition, welche unter diese Verordnung fällt, weiterhin verschiessen?",["Ja, die Verordnung regelt nicht die Verwendung."]],
@@ -398,6 +585,7 @@ function status(n){const r=S.r[n],c=S.e[n]||0;return (c?`<span class="st n">${c}
 function renderBar(){
   $("m-cards").setAttribute("aria-pressed",S.mode==="cards");
   $("m-list").setAttribute("aria-pressed",S.mode==="list");
+  $("m-gloss").setAttribute("aria-pressed",S.mode==="gloss");
   $("m-exam").setAttribute("aria-pressed",S.mode==="exam");
   $("shuffle").setAttribute("aria-pressed",S.shuffle);
   document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.topic));
@@ -418,10 +606,11 @@ function render(){
   saveSession();
   renderBar();
   const v=$("view");
+  if(S.mode==="gloss"){v.innerHTML=renderGlossary();return}
   if(!deck.length){v.innerHTML=`<p class="empty">${S.topic==="wrong"||S.topic==="ever"?"Hier ist noch keine Frage. Mach zuerst einen Durchgang, falsche Antworten landen dann hier.":"Alles erledigt in dieser Auswahl."}</p>`;return}
   if(S.mode==="exam"){renderExam();return}
   if(S.mode==="list"){
-    v.innerHTML=`<div class="list">${deck.map(n=>`<article class="item"><div class="meta"><span>Frage ${n}</span><span class="tag">${topicName(n)}</span></div><p class="q">${esc(D[n-1][0])}</p><div class="ans">${ansHTML(n)}</div></article>`).join("")}</div>`;
+    v.innerHTML=`<div class="list">${deck.map(n=>`<article class="item"><div class="meta"><span>Frage ${n}</span><span class="tag">${topicName(n)}</span></div><p class="q">${esc(D[n-1][0])}</p>${glossHTML(n)}<div class="ans">${ansHTML(n)}</div></article>`).join("")}</div>`;
     return;
   }
   if(pos>=deck.length)pos=deck.length-1;
@@ -433,6 +622,7 @@ function render(){
    <div class="card">
     <div class="meta"><span>Frage ${n} · ${pos+1}/${deck.length}</span><span>${status(n)} <span class="tag">${topicName(n)}</span></span></div>
     <p class="q">${esc(D[n-1][0])}</p>
+    ${glossHTML(n)}
     <p class="hint" style="margin:0">Klicke alle richtigen Antworten an. Ein falscher Klick zählt als nicht gewusst.</p>
     <div class="opts">${Q.opts.map((o,i)=>{
       const on=Q.sel.has(i);let cls="opt"+(on?" on":"");let note="";
@@ -522,7 +712,7 @@ function renderExam(){
   v.innerHTML=`<div class="exam">${head}<nav class="tabs" id="tabs">${tabs}</nav>
     <section class="epanel"><div class="etop"><span><b>Aufgabe ${cur+1}</b>${X.done?"":`<button class="pinb" id="x-pin" aria-pressed="${X.pin.includes(n)}">${X.pin.includes(n)?"Markiert":"Markieren"}</button>`}</span>
       <span class="pts">${X.done?(xRight(n)?"1.00":"0.00")+" / ":""}1.00 Punkt</span></div>
-      <div class="egrid"><p class="q">${esc(D[n-1][0])}</p><div class="opts">${opts}</div></div>
+      <div class="egrid"><div style="display:flex;flex-direction:column;gap:12px;min-width:0"><p class="q">${esc(D[n-1][0])}</p>${X.done?glossHTML(n):""}</div><div class="opts">${opts}</div></div>
       <div class="meta"><span>Katalog-Frage ${n}</span><span class="tag">${topicName(n)}</span></div>
       <div class="enav"><button class="btn nav" id="x-prev" ${cur===0?"disabled":""}>← Zurück</button><button class="btn nav" id="x-next" ${cur>=X.qs.length-1?"disabled":""}>Weiter →</button></div></section></div>`;
   const t=v.querySelector(".tab.cur");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
@@ -540,6 +730,7 @@ function renderExam(){
 TOPICS.forEach(([id,name])=>{const b=document.createElement("button");b.className="chip";b.dataset.t=id;b.id="t-"+id;b.textContent=name;b.onclick=()=>{S.topic=id;save();buildDeck();render()};$("filters").appendChild(b)});
 $("m-cards").onclick=()=>{S.mode="cards";save();render()};
 $("m-list").onclick=()=>{S.mode="list";save();render()};
+$("m-gloss").onclick=()=>{S.mode="gloss";save();render()};
 $("m-exam").onclick=()=>{S.mode="exam";save();render()};
 $("shuffle").onclick=()=>{S.shuffle=!S.shuffle;save();buildDeck();render()};
 let armed=false;
