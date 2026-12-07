@@ -557,6 +557,18 @@ G.forEach(g=>{if(["magazin"].includes(g[0])||!g[4])if(GF[g[0]])g[4]=GF[g[0]]});
 G.push(["k31","Karabiner 31","Altes Repetiergewehr der Schweizer Armee (Modell 1931) mit Geradezugverschluss.",/Karabiner 31|K31/,"k31",0],["stgw","Sturmgewehr","Armeegewehr mit Feuerwahlhebel für Einzel- und Seriefeuer.",/Sturmgewehr/,"stgw",0],["selbstschuss","Selbstschussanlage","Waffe, die automatisch auslöst, wenn jemand z. B. einen Draht berührt.",/Selbstschuss/,"selbstschuss",2],["patronentyp","Pistolen- und Revolverpatronen","Revolverpatronen haben einen Rand am Boden, Pistolenpatronen meist nicht. Dazu gehören .38 Special und .357 Magnum.",/Pistolenpatrone|Revolverpatrone|\.357|\.38 Special/,"patronentyp",0]);
 Object.keys(GBY).forEach(k=>delete GBY[k]);G.forEach(g=>{GBY[g[0]]=g});
 
+/* Faustfeuerwaffe vs. Handfeuerwaffe */
+FIG.faustfeuer={cap:"Faustfeuerwaffe = Feuerwaffe, die man mit einer Hand bedienen kann: Pistole oder Revolver. Handfeuerwaffe = Gewehr oder Flinte, die man mit beiden Händen hält und an der Schulter anschlägt.",svg:SV(186,"Faustfeuerwaffen und Handfeuerwaffe im Vergleich",`
+<rect class="s f" x="8" y="8" width="176" height="170" rx="8"/><rect class="s f" x="196" y="8" width="176" height="170" rx="8"/>
+${P(16,44,1)}
+<g transform="translate(92 38) scale(.24)"><path class="s f2" d="M108 52H206V114H162L132 120L120 200H62L72 122L96 98V60Z"/><rect class="s f" x="206" y="62" width="150" height="17" rx="2"/><rect class="s hl" x="126" y="58" width="76" height="52" rx="6"/><path class="s f" d="M108 62L90 42L99 37L118 55Z"/><path class="s" d="M168 114Q168 148 140 144L130 132"/></g>
+${T(50,104,"Pistole","middle","tm")}${T(140,104,"Revolver","middle","tm")}
+${T(96,132,"Faustfeuerwaffe","middle","tb2")}${T(96,150,"mit einer Hand","middle","tm")}
+<path class="s f2" d="M206 72L240 64V82L212 92Z"/><rect class="s f2" x="240" y="60" width="44" height="18" rx="2"/><rect class="s f" x="284" y="64" width="80" height="6" rx="1"/><path class="s" d="M262 78Q262 90 252 89"/>
+${T(284,104,"Gewehr, Flinte","middle","tm")}${T(284,132,"Handfeuerwaffe","middle","tb2")}${T(284,150,"beide Hände, Schulter","middle","tm")}`)};
+Object.assign(QF,{7:"messer bewilligung",14:"grenze pistole kaliber",18:"faustfeuer feuerart bewilligung",21:"getarnt bewilligung",22:"getarnt bewilligung",24:"faustfeuer feuerart",26:"uebergabe strafregister",27:"faustfeuer uebergabe magazin",33:"faustfeuer uebergabe magazin:a",34:"faustfeuer uebergabe magazin:a",35:"grenze pistole kaliber",88:"faustfeuer feuerart stgw magazin:a schaft:a"});
+GBY.faust[4]="faustfeuer";GBY.hand[4]="faustfeuer";
+
 document.addEventListener("click",e=>{
   const c=e.target.closest&&e.target.closest(".gchip");if(!c)return;
   const box=c.closest(".gloss"),p=box.querySelector(".gpanel"),open=c.getAttribute("aria-expanded")==="true";
