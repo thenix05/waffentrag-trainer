@@ -465,6 +465,98 @@ function figHTML(n,revealed){
 const GF={wes:"uebergabe",veraeusserer:"uebergabe",wtb:"transport",ausnahme:"bewilligung",efwp:"grenze",antik:"antik",da:"abzug",zubehoer:"zubehoer",gas:"gas",spray:"spray",getarnt:"getarnt",kaliber:"kaliber",v0:"v0",spezial:"geschoss",ablagerung:"geschoss",notwehr:"notwehr",notstand:"notstand",verh:"waage",schuld:"schuld",anstifter:"schuld",warnschuss:"warnschuss"};
 G.forEach(g=>{if(!g[4]&&GF[g[0]])g[4]=GF[g[0]]});
 
+/* ---------- Ergänzung: weitere Waffen und Gegenstände aus dem Katalog ---------- */
+function MB(x,y){return `<path class="s f" d="M${x} ${y}h14q9 1 11 5q-2 4 -11 5h-14z"/>`}
+function CART(x,y,len,rim){const b=x+6+len;return (rim?`<rect class="s f2" x="${x}" y="${y-4}" width="6" height="32" rx="1"/>`:`<rect class="s f2" x="${x}" y="${y}" width="6" height="24" rx="1"/><path class="s" d="M${x+6} ${y+3}V${y+21}"/>`)+`<rect class="s f2" x="${x+6}" y="${y}" width="${len}" height="24"/><path class="s f" d="M${b} ${y+2}H${b+10}Q${b+32} ${y+4} ${b+40} ${y+12}Q${b+32} ${y+20} ${b+10} ${y+22}H${b}Z"/>`}
+Object.assign(FIG,{
+k31:{cap:"Karabiner 31 (K31): altes Gewehr der Schweizer Armee, Modell 1931. Ein Repetiergewehr mit Geradezugverschluss: Man zieht den Ring am Verschluss gerade nach hinten und schiebt ihn wieder vor, um nachzuladen. Es ist kein Halbautomat.",svg:SV(150,"Karabiner 31 mit Geradezugverschluss",`
+<path class="s f2" d="M10 70L60 64L120 66H300V80H134L114 88L62 96L14 106Z"/>
+<rect class="s f" x="150" y="60" width="220" height="7" rx="1"/><rect class="s f" x="108" y="56" width="62" height="11" rx="2"/>
+<path class="s" d="M232 66V80M290 66V80M142 88Q142 102 126 100"/><rect class="s f" x="152" y="80" width="26" height="10" rx="1"/>
+<path class="s" d="M116 60L104 50"/><circle class="s hl" cx="100" cy="46" r="6"/>
+<path class="ld" d="M100 38V28M62 98V114M165 90V112M340 60V44"/>
+${T(100,22,"Geradezug-Verschluss mit Ring")}${T(62,128,"Holzschaft")}${T(165,126,"Magazin (6 Patronen)")}${T(340,38,"Lauf")}`)},
+stgw:{cap:"Sturmgewehr (Ordonnanz): Mit dem Feuerwahlhebel kann man Einzelfeuer oder Seriefeuer wählen. Im Originalzustand ist es deshalb eine Seriefeuerwaffe.",svg:SV(160,"Sturmgewehr mit Feuerwahlhebel und Klappschaft",`
+<path class="s f2" d="M12 62L70 58V90L20 100Z"/><path class="s f" d="M26 70L62 66V82L30 88Z"/>
+<rect class="s f2" x="70" y="52" width="132" height="32" rx="3"/><rect class="s f" x="88" y="44" width="96" height="8" rx="2"/>
+<rect class="s f" x="202" y="56" width="82" height="22" rx="6"/><rect class="s f" x="284" y="62" width="74" height="8" rx="1"/><rect class="s f2" x="356" y="60" width="12" height="12" rx="2"/>
+<path class="s f2" d="M118 84H132L126 116H112Z"/><path class="s f" d="M150 84H172Q176 110 188 128L168 136Q154 112 150 84Z"/>
+<circle class="s hl" cx="100" cy="70" r="6"/>
+<path class="ld" d="M100 64L92 30M40 100V118M184 132L204 140"/>
+${T(92,24,"Feuerwahlhebel (Einzel / Serie)")}${T(40,132,"Klappschaft")}${T(236,146,"Magazin")}`)},
+feuerart:{cap:"Halbautomatisch: pro Abzug genau ein Schuss. Seriefeuer (vollautomatisch): Die Waffe schiesst weiter, solange man den Abzug drückt. Eine «zu einer halbautomatischen Waffe umgebaute Seriefeuerwaffe» war ursprünglich eine Seriefeuerwaffe. Die Seriefeuer-Funktion wurde entfernt, sie schiesst nur noch halbautomatisch. Sie bleibt trotzdem speziell geregelt.",svg:SV(260,"Halbautomat, Seriefeuer und umgebaute Seriefeuerwaffe",`
+<rect class="s f" x="8" y="8" width="176" height="120" rx="8"/><rect class="s f" x="196" y="8" width="176" height="120" rx="8"/>
+${T(96,32,"Halbautomatisch","middle","tb2")}${T(284,32,"Seriefeuer","middle","tb2")}
+<path class="s" d="M40 52Q52 72 38 90"/>${ARR(60,70,90)}${MB(102,65)}
+<path class="s" d="M226 52Q238 72 224 90"/><path class="s hl" d="M218 60L230 66L222 74Z"/>${ARR(244,70,270)}${MB(280,56)}${MB(306,65)}${MB(332,74)}
+${T(96,108,"1× abdrücken = 1 Schuss","middle","tm")}${T(284,108,"gedrückt halten = Dauerfeuer","middle","tm")}
+<rect class="s f2" x="40" y="150" width="300" height="56" rx="10"/>
+<circle class="s f" cx="190" cy="198" r="10"/><path class="s" style="stroke-width:3" d="M190 198V178"/>
+${T(110,172,"Sicher","middle")}${T(190,170,"Einzel","middle","tb2")}${T(272,172,"Serie","middle")}
+<path class="s hl" style="stroke-width:3" d="M250 160L294 184M294 160L250 184"/>
+${T(190,232,"Umgebaute Seriefeuerwaffe: «Serie» ist entfernt,","middle","tm")}${T(190,248,"sie schiesst nur noch halbautomatisch","middle","tm")}`)},
+luft:{cap:"Druckluft- bzw. CO2-Waffe (z. B. Luftpistole): schiesst kleine Diabolos mit Druckluft oder mit Gas aus einer CO2-Kapsel, nicht mit Pulver.",svg:SV(160,"Luftpistole mit CO2-Kapsel und Diabolo",`
+${P(30,40,2.4)}<rect class="s hl d" x="42" y="92" width="18" height="46" rx="9"/>
+<path class="s f" d="M266 66Q256 80 266 94L282 88L310 98V62L282 72Z"/><path class="s" d="M282 72V88"/>
+<path class="ld" d="M60 118L104 140"/>${T(108,146,"CO2-Kapsel","start")}${T(288,124,"Diabolo (vergrössert)")}`)},
+magazin:{cap:"Ladevorrichtung (Magazin) mit hoher Kapazität: bei Faustfeuerwaffen über 20 Patronen, bei Handfeuerwaffen über 10 Patronen. Waffen damit gelten als verboten.",svg:SV(210,"Magazine mit normaler und hoher Kapazität",`
+<rect class="s f2" x="52" y="62" width="26" height="86" rx="3"/><rect class="s f" x="48" y="148" width="34" height="8" rx="2"/><path class="s f" d="M56 62Q65 54 74 62"/>
+<rect class="s hl" x="172" y="20" width="26" height="128" rx="3"/><rect class="s f" x="168" y="148" width="34" height="8" rx="2"/><path class="s f" d="M176 20Q185 12 194 20"/>
+<path class="s hl" d="M284 24H312Q320 90 336 146L308 154Q294 92 284 24Z"/>
+${T(65,178,"Pistole Standard","middle","tb2")}${T(65,194,"z. B. Glock 17","middle","tm")}
+${T(185,178,"Faustfeuerwaffe","middle","tb2")}${T(185,194,"über 20 Patronen","middle","tm")}
+${T(318,178,"Handfeuerwaffe","middle","tb2")}${T(318,194,"über 10 Patronen","middle","tm")}`)},
+patronentyp:{cap:"Pistolenpatronen sind meist kurz und haben keinen vorstehenden Rand. Revolverpatronen haben einen Rand am Boden. .38 Special und .357 Magnum haben die gleiche Dicke, die .357 Magnum hat aber eine längere Hülse. Bezeichnungen wie «9x19» heissen: 9 mm Durchmesser, 19 mm Hülsenlänge.",svg:SV(200,"Pistolen- und Revolverpatronen im Vergleich",`
+${CART(20,34,40,false)}${CART(210,34,60,true)}
+${T(60,84,"Pistolenpatrone","middle","tb2")}${T(60,100,"kurz, ohne Rand","middle","tm")}${T(262,84,"Revolverpatrone","middle","tb2")}${T(262,100,"mit Rand am Boden","middle","tm")}
+${CART(20,128,48,true)}${CART(210,128,62,true)}
+${T(66,178,".38 Special","middle","tb2")}${T(266,178,".357 Magnum","middle","tb2")}${T(266,194,"gleiche Dicke, längere Hülse","middle","tm")}`)},
+markier:{cap:"Markiermunition: enthält nur den Zündsatz und eine Markierladung (Farbe), aber kein Geschoss. Sie wird z. B. im Training verwendet.",svg:SV(130,"Markierpatrone",`
+<rect class="s f2" x="30" y="44" width="6" height="24" rx="1"/><rect class="s f2" x="36" y="44" width="70" height="24"/>
+<path class="s hl" d="M106 46H116Q134 46 134 56Q134 66 116 66H106Z"/>
+<path class="s hl d" d="M240 40Q262 30 274 46Q296 44 290 64Q302 80 280 84Q268 100 250 86Q228 90 232 70Q218 54 240 40Z"/>
+${ARR(146,56,214)}<path class="ld" d="M120 70V92M70 44V30"/>${T(120,106,"Markierladung (Farbe)")}${T(70,22,"Hülse mit Zündsatz","middle","tm")}${T(262,110,"Farbfleck statt Loch","middle","tm")}`)},
+selbstschuss:{cap:"Selbstschussanlage: eine Waffe, die automatisch auslöst, wenn jemand einen Draht berührt. Sie trifft jeden, der kommt, auch Kinder, Retter oder die Polizei.",svg:SV(170,"Selbstschussanlage mit Stolperdraht an einer Tür",`
+<path class="s" d="M60 112L44 156M60 112L76 156M60 112V156"/>${P(34,78,.9)}
+<rect class="s f" x="250" y="14" width="70" height="142"/><rect class="s f2" x="258" y="22" width="54" height="134"/>
+<path class="beam" d="M60 130H286"/><path class="s" d="M10 156H370"/>
+${T(170,124,"Stolperdraht")}${T(285,8,"Tür","middle","tm")}`)},
+strafantrag:{cap:"Strafantrag: Die geschädigte Person verlangt, dass eine Tat verfolgt wird. Sie kann den Antrag wieder zurückziehen.",svg:SV(150,"Strafantrag einreichen und zurückziehen",`
+${PER(50,30)}<path class="s f" d="M150 34H184L194 44V96H150Z"/><path class="s" d="M184 34V44H194M158 56H186M158 66H186M158 76H178"/>
+<path class="s f2" d="M276 50L320 30L364 50V100H276Z"/><path class="s" d="M290 58V92M306 58V92M334 58V92M350 58V92"/>
+${ARR(76,60,140)}${ARR(204,60,268)}<path class="beam" d="M320 108Q200 150 60 100"/><path class="s" d="M68 98L58 100L64 108"/>
+${T(172,116,"Strafantrag","middle","tb2")}${T(320,22,"Behörde","middle","tm")}${T(190,146,"kann zurückgezogen werden","middle","tm")}`)},
+strafregister:{cap:"Strafregister: amtliches Verzeichnis der Verurteilungen. Eingetragen werden vor allem Verurteilungen wegen Verbrechen und Vergehen.",svg:SV(160,"Strafregister als Karteischrank",`
+<rect class="s f2" x="120" y="8" width="140" height="130" rx="4"/>
+${[16,56,96].map(y=>`<rect class="s f" x="132" y="${y}" width="116" height="34" rx="2"/><rect class="s f2" x="176" y="${y+13}" width="28" height="8" rx="2"/>`).join("")}
+${T(190,154,"Strafregister","middle","tb2")}<path class="ld" d="M248 33H280M248 73H280"/>${T(284,37,"Verbrechen","start")}${T(284,77,"Vergehen","start")}`)},
+urkunde:{cap:"Urkundenfälschung: ein Dokument fälschen oder ein gefälschtes Dokument benutzen, z. B. beim Waffenkauf einen falschen Waffenerwerbsschein vorweisen.",svg:SV(160,"Gefälschter Waffenerwerbsschein",`
+<path class="s f" d="M110 12H250L270 32V150H110Z"/><path class="s" d="M250 12V32H270M126 58H252M126 72H252M126 86H236M126 120H190"/>
+${T(126,44,"Waffenerwerbsschein","start","tb2")}
+<g transform="rotate(-14 210 104)"><rect class="s hl" style="stroke-width:2.4" x="150" y="86" width="120" height="34" rx="4"/>${T(210,109,"GEFÄLSCHT","middle","tb2")}</g>`)}
+});
+/* Granatwerfer im Zubehör ergänzen */
+FIG.zubehoer.svg=SV(176,"Gewehr mit Schalldämpfer, Laser, Nachtsichtgerät und Granatwerfer",`
+<path class="s f2" d="M10 82L90 70V98L20 114Z"/><rect class="s f2" x="90" y="66" width="90" height="32" rx="3"/><rect class="s f" x="180" y="72" width="120" height="10" rx="2"/>
+<rect class="s hl" x="300" y="66" width="66" height="22" rx="4"/><rect class="s hl" x="108" y="40" width="72" height="18" rx="8"/><path class="s" d="M124 58V66M164 58V66"/>
+<rect class="s hl" x="196" y="84" width="34" height="14" rx="2"/><path class="beam" d="M230 91H372"/><path class="s" d="M130 98Q130 118 114 116"/>
+<rect class="s hl" x="236" y="96" width="62" height="16" rx="4"/><path class="s" d="M252 82V96M284 82V96"/>
+<path class="ld" d="M213 98L180 132M267 112L290 132"/>
+${T(144,30,"Nachtsichtzielgerät")}${T(318,56,"Schalldämpfer")}${T(170,146,"Laserzielgerät")}${T(300,146,"Granatwerfer (Zusatz)")}`);
+/* Frage → Grafiken. ":a" = erst nach dem Beantworten zeigen, weil das Bild die Lösung verrät */
+Object.assign(QF,{11:"k31 bewilligung",12:"feuerart stgw bewilligung",14:"grenze pistole",15:"stgw feuerart bewilligung",17:"luft transport:a",18:"feuerart bewilligung",20:"antik:a",24:"feuerart pistole",25:"zubehoer:a",27:"uebergabe magazin",28:"feuerart tresor:a",33:"uebergabe magazin:a",34:"uebergabe magazin:a",35:"grenze pistole",43:"schuld:a",44:"schuld:a",45:"strafantrag:a",46:"tresor:a",47:"warnschuss:a",49:"warnschuss:a",50:"notwehr:a",51:"strafregister:a",52:"urkunde:a",53:"selbstschuss waage",54:"waage:a",58:"notwehr:a",66:"schuld:a",72:"notwehr:a",74:"notstand:a",82:"revolver abzug",83:"kipplauf:a",85:"visier:a",88:"feuerart stgw magazin:a schaft:a",92:"patronentyp",93:"patronentyp",96:"patrone:a",97:"patrone:a",99:"patrone markier:a",100:"patrone geschoss:a",101:"kaliber patronentyp:a",102:"kaliber patronentyp:a",105:"patrone geschoss:a"});
+Object.keys(QF).forEach(k=>{QF[k]=QF[k].replace(/(\S+) a\b/g,"$1:a")});
+function figHTML(n,rev){
+  const t=(QF[n]||"").split(" ").filter(Boolean);if(!t.length)return "";
+  const show=t.filter(x=>rev||!x.endsWith(":a")).map(x=>x.replace(":a","")),hid=!rev&&t.some(x=>x.endsWith(":a"));
+  return (show.length?`<div class="qfigs">${show.map(k=>`<figure class="fig">${FIG[k].svg}<figcaption>${FIG[k].cap}</figcaption></figure>`).join("")}</div>`:"")
+   +(hid?`<p class="fighint">${show.length?"Ein weiteres Bild erscheint":"Das Bild erscheint"} nach der Antwort, weil es die Lösung zeigt.</p>`:"");
+}
+Object.assign(GF,{serie:"feuerart",halbauto:"feuerart",ordonnanz:"k31",hand:"k31",magazin:"magazin",druckluft:"luft",strafantrag:"strafantrag",strafreg:"strafregister",urkunde:"urkunde"});
+G.forEach(g=>{if(["magazin"].includes(g[0])||!g[4])if(GF[g[0]])g[4]=GF[g[0]]});
+G.push(["k31","Karabiner 31","Altes Repetiergewehr der Schweizer Armee (Modell 1931) mit Geradezugverschluss.",/Karabiner 31|K31/,"k31",0],["stgw","Sturmgewehr","Armeegewehr mit Feuerwahlhebel für Einzel- und Seriefeuer.",/Sturmgewehr/,"stgw",0],["selbstschuss","Selbstschussanlage","Waffe, die automatisch auslöst, wenn jemand z. B. einen Draht berührt.",/Selbstschuss/,"selbstschuss",2],["patronentyp","Pistolen- und Revolverpatronen","Revolverpatronen haben einen Rand am Boden, Pistolenpatronen meist nicht. Dazu gehören .38 Special und .357 Magnum.",/Pistolenpatrone|Revolverpatrone|\.357|\.38 Special/,"patronentyp",0]);
+Object.keys(GBY).forEach(k=>delete GBY[k]);G.forEach(g=>{GBY[g[0]]=g});
+
 document.addEventListener("click",e=>{
   const c=e.target.closest&&e.target.closest(".gchip");if(!c)return;
   const box=c.closest(".gloss"),p=box.querySelector(".gpanel"),open=c.getAttribute("aria-expanded")==="true";
